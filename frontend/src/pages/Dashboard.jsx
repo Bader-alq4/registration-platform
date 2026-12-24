@@ -85,7 +85,7 @@ function Dashboard() {
           <div className="registration-card">
             <h2>Ready to Join?</h2>
             <p>Register for tryouts to get started!</p>
-            <Link to="/TryoutsClosed" className="register-button"> {/* when tryouts open, change to 'tryout'. When tryouts are closed, change to 'TryoutsClosed' */}
+            <Link to="/tryout" className="register-button">
               Register for Tryouts
             </Link>
           </div>

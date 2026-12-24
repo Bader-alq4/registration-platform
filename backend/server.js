@@ -5,16 +5,18 @@ if (process.env.NODE_ENV !== 'production') {
   require('dotenv').config();
 }
 
-// 2. Validate all critical environment variables
+// 2. Validate all critical environment variables.
+// RESEND_API_KEY and SENTRY_DSN are intentionally not required here: without
+// RESEND_API_KEY, utils/email.js logs emails to the console instead of sending
+// them; without SENTRY_DSN, Sentry simply stays disabled. Both are optional for
+// local development.
 [
   'DATABASE_URL',
   'JWT_SECRET',
   'REFRESH_TOKEN_SECRET',
   'STRIPE_SECRET_KEY',
-  'RESEND_API_KEY',
   'STRIPE_WEBHOOK_SECRET',
   'DEV_SECRET_KEY',
-  'SENTRY_DSN',
   'ADMIN_NOTICES_EMAIL'
 ].forEach((key) => {
   if (!process.env[key]) {
