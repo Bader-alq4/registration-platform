@@ -1,4 +1,4 @@
-function LoadingSpinner({ size = 'medium', light = false }) {
+function LoadingSpinner({ size = 'medium' }) {
   const sizes = {
     small: 'w-4 h-4',
     medium: 'w-8 h-8',

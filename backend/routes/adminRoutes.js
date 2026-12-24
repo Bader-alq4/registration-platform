@@ -53,7 +53,7 @@ router.get(
       );
       if (!rows[0]) return res.status(404).json({ message: 'Season not found' });
       return res.json(rows[0]);
-    } catch (err) {
+    } catch {
       return res
         .status(500)
         .json({ message: 'Server error fetching registration status' });
@@ -86,7 +86,7 @@ router.patch(
         message: `Registration ${open ? 'opened' : 'closed'}`,
         season: rows[0],
       });
-    } catch (err) {
+    } catch {
       return res
         .status(500)
         .json({ message: 'Server error updating registration status' });

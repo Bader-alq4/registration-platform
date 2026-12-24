@@ -18,7 +18,7 @@ exports.getTryoutsBySeason = async (req, res) => {
   const { season_id, page = '1', limit = '10' } = req.query;
 
   // Validate season_id is a UUID
-  if (!season_id || !/^[0-9a-fA-F\-]{36}$/.test(season_id)) {
+  if (!season_id || !/^[0-9a-fA-F-]{36}$/.test(season_id)) {
     return res.status(400).json({ message: 'Invalid or missing season_id.' });
   }
 
@@ -58,7 +58,7 @@ exports.updateAttendance = async (req, res) => {
   const { id } = req.params;
   const { attended } = req.body;
 
-  if (!id || !/^[0-9a-fA-F\-]{36}$/.test(id)) {
+  if (!id || !/^[0-9a-fA-F-]{36}$/.test(id)) {
     return res.status(400).json({ message: 'Invalid or missing tryout ID.' });
   }
   if (typeof attended !== 'boolean') {
@@ -94,7 +94,7 @@ exports.updateResult = async (req, res) => {
   const { id } = req.params;
   const { result } = req.body;
 
-  if (!id || !/^[0-9a-fA-F\-]{36}$/.test(id)) {
+  if (!id || !/^[0-9a-fA-F-]{36}$/.test(id)) {
     return res.status(400).json({ message: 'Invalid tryout_id.' });
   }
   if (!result || !['selected', 'not_selected'].includes(result)) {
@@ -128,7 +128,7 @@ exports.updateResult = async (req, res) => {
 exports.sendResultEmails = async (req, res) => {
   const { season_id } = req.params;
 
-  if (!season_id || !/^[0-9a-fA-F\-]{36}$/.test(season_id)) {
+  if (!season_id || !/^[0-9a-fA-F-]{36}$/.test(season_id)) {
     return res.status(400).json({ message: 'Invalid or missing season_id.' });
   }
 
@@ -188,7 +188,7 @@ exports.sendResultEmails = async (req, res) => {
 exports.resendSingleResult = async (req, res) => {
   const { id } = req.params;
 
-  if (!id || !/^[0-9a-fA-F\-]{36}$/.test(id)) {
+  if (!id || !/^[0-9a-fA-F-]{36}$/.test(id)) {
     return res.status(400).json({ message: 'Invalid tryout ID.' });
   }
 
@@ -237,7 +237,7 @@ exports.resendSingleResult = async (req, res) => {
 exports.deleteSeason = async (req, res) => {
   const { id } = req.params;
 
-  if (!id || !/^[0-9a-fA-F\-]{36}$/.test(id)) {
+  if (!id || !/^[0-9a-fA-F-]{36}$/.test(id)) {
     return res.status(400).json({ message: 'Invalid season ID.' });
   }
 

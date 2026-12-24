@@ -166,7 +166,6 @@ exports.registerUser = async (req, res) => {
     await User.setVerificationToken(user.id, hashedToken);
 
     const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
     const confirmUrl = `${backendUrl}/api/auth/verify/${rawToken}`;
 
     // 5. SEND VERIFICATION E-MAIL
@@ -333,7 +332,6 @@ exports.resendVerificationEmail = async (req, res) => {
     await User.setVerificationToken(user.id, hashedToken);
 
     const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
     const confirmUrl = `${backendUrl}/api/auth/verify/${rawToken}`;
 
     const message = `
@@ -569,6 +567,6 @@ exports.logout = async (req, res) => {
       sameSite: 'strict',
       secure: process.env.NODE_ENV === 'production',
     });
-    return res.status(204).end();
   }
+  return res.status(204).end();
 };

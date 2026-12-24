@@ -55,29 +55,6 @@ const escapeHtml = (str) =>
     "'": '&#39;',
   })[s]);
 
-/**
- * (Legacy helper, not used by the main flow anymore)
- * Tracks processed Stripe event IDs to prevent replays
- * Creates table if not exists (safe in Postgres)
- * @param {string} eventId
- * @returns {Promise<boolean>} true if already processed
- */
-async function rememberEventAndCheckReplayed(eventId) {
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS stripe_events (
-      id TEXT PRIMARY KEY,
-      received_at TIMESTAMP DEFAULT NOW()
-    );
-  `);
-
-  const { rowCount } = await pool.query(
-    'INSERT INTO stripe_events (id) VALUES ($1) ON CONFLICT DO NOTHING',
-    [eventId],
-  );
-
-  return rowCount === 0; // true => already processed
-}
-
 // ──────────────────────────────────────────────────────────────────────────────
 // 1) createCheckoutSession (intentionally blocked; use tryoutController)
 // ──────────────────────────────────────────────────────────────────────────────
@@ -306,7 +283,7 @@ exports.handleStripeWebhook = async (req, res) => {
           Sentry.captureException(mailErr);
         }
       } catch (dbErr) {
-        await pool.query('ROLLBACK').catch(() => {});
+        await client.query('ROLLBACK').catch(() => {});
         // NEW: classify transient vs permanent so Stripe can retry if needed
         const transientCodes = new Set(['40001', '55P03', '57P01', '53300', '08006']);
         const transient =
@@ -331,16 +308,7 @@ exports.handleStripeWebhook = async (req, res) => {
           ? res.status(500).json({ received: false })
           : res.json({ received: true });
       } finally {
-        // Ensure client is always released
-        try {
-          // only release if we actually acquired a dedicated client
-          // (pool.query above doesn’t require release)
-          // eslint-disable-next-line no-unsafe-finally
-          const client = await pool.connect();
-          client.release();
-        } catch {
-          // ignore
-        }
+        client.release();
       }
     } catch (err) {
       logger.error({ err }, 'Error processing webhook');

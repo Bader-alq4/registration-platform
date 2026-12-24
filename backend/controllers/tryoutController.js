@@ -8,7 +8,7 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const logger = require('../utils/logger');  // ← Import Pino logger
 
 // Validate UUIDs
-const uuidRegex = /^[0-9a-fA-F\-]{36}$/;
+const uuidRegex = /^[0-9a-fA-F-]{36}$/;
 
 // Fee (in cents) from env, default to $15.00
 const TRYOUT_FEE_CENTS = parseInt(process.env.TRYOUT_FEE_CENTS, 10) || 1500;

@@ -28,7 +28,7 @@ function AdminDashboard() {
           setSeasons(res.data);
           setSelectedSeason(res.data[0].id);
         }
-      } catch (err) {
+      } catch {
         showNotification('error', 'Failed to fetch seasons');
       }
     };
@@ -46,7 +46,7 @@ function AdminDashboard() {
       try {
         const res = await api.get(`/admin/tryouts?season_id=${selectedSeason}`);
         setTryouts(res.data);
-      } catch (err) {
+      } catch {
         showNotification('error', 'Failed to fetch tryout data');
       } finally {
         setIsLoading(false);
@@ -66,7 +66,7 @@ function AdminDashboard() {
       try {
         const r = await api.get(`/admin/seasons/${selectedSeason}/registration`);
         setRegOpen(!!r.data.is_registration_open);
-      } catch (err) {
+      } catch {
         showNotification('error', 'Failed to load registration status');
       } finally {
         setRegLoading(false);
@@ -89,7 +89,7 @@ function AdminDashboard() {
         prev.map(t => (t.id === tryoutId ? { ...t, attended: !currentStatus } : t))
       );
       showNotification('success', 'Attendance updated successfully');
-    } catch (err) {
+    } catch {
       showNotification('error', 'Failed to update attendance');
     }
   };
@@ -104,7 +104,7 @@ function AdminDashboard() {
         prev.map(t => (t.id === tryoutId ? { ...t, result: newResult } : t))
       );
       showNotification('success', 'Selection result updated successfully');
-    } catch (err) {
+    } catch {
       showNotification('error', 'Failed to update selection result');
     }
   };
@@ -121,7 +121,7 @@ function AdminDashboard() {
         failed: res.data.details.failed,
         failedEmails: res.data.failedEmails
       });
-    } catch (err) {
+    } catch {
       showNotification('error', 'Failed to send emails');
     } finally {
       setIsSending(false);
@@ -135,7 +135,7 @@ function AdminDashboard() {
         prev.map(t => (t.id === tryoutId ? { ...t, email_sent: true } : t))
       );
       showNotification('success', 'Email sent successfully');
-    } catch (err) {
+    } catch {
       showNotification('error', 'Failed to send email');
     }
   };
@@ -175,7 +175,7 @@ function AdminDashboard() {
       });
       setRegOpen(!!r.data.season.is_registration_open);
       showNotification('success', `Registration ${!regOpen ? 'opened' : 'closed'}`);
-    } catch (err) {
+    } catch {
       showNotification('error', 'Failed to update registration status');
     } finally {
       setRegSaving(false);
