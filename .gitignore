@@ -7,3 +7,8 @@ node_modules/
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# local AI tool configs, never meant to be committed
+.claude/
+CLAUDE.md
+.cursor/
