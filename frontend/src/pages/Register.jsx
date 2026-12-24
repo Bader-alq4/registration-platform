@@ -414,11 +414,8 @@ function Register() {
           <div role="alert" className="error-summary">{errors.form}</div>
         )}
 
-        {/* Privacy policy (you can keep Tailwind for layout/typography if you want) */}
         <p className="text-xs text-gray-500">
-          By creating an account, you agree to our{' '}
-          <Link to="/privacy" className="underline">Privacy Policy</Link> and{' '}
-          <Link to="/terms" className="underline">Terms & Conditions</Link>.
+          By creating an account, you agree to the club's policies.
         </p>
 
         {/* Submit */}

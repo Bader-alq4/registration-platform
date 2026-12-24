@@ -55,45 +55,45 @@ function CheckEmail() {
 
   return (
     <PageTransition>
-      <div className="registration-success">
-        <div className="success-container">
-          <h2>Registration Successful</h2>
-          <p>
-            A verification email has been sent to <strong>{email}</strong>.
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-50 to-gray-100 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-sm w-full bg-white rounded-xl p-8 text-center">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">Registration Successful</h2>
+          <p className="text-sm text-gray-600">
+            A verification email has been sent to <strong className="text-gray-900">{email}</strong>.
             Please check your inbox to complete your registration.
           </p>
 
-          <div className="resend-section">
+          <div className="mt-6">
             {secondsLeft > 0 ? (
-              <p className="cooldown-message">
+              <p className="text-sm text-gray-500">
                 You can resend another verification email in {secondsLeft} seconds.
               </p>
             ) : (
               <button
-                className="resend-button"
                 onClick={resendVerification}
                 disabled={status === 'resending'}
+                className="w-full py-2.5 px-4 rounded-lg text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150"
               >
                 {status === 'resending' ? 'Sending…' : 'Resend Verification Email'}
               </button>
             )}
 
             {status === 'sent' && (
-              <p className="success-notification">
+              <p className="mt-3 text-sm text-emerald-600">
                 Verification email sent successfully!
               </p>
             )}
             {status.startsWith('error:') && (
-              <p className="error-notification">
+              <p className="mt-3 text-sm text-red-600">
                 {status.replace('error:', '')}
               </p>
             )}
           </div>
 
-          <div className="help-section">
+          <div className="mt-6 text-sm text-gray-600">
             <p>
               Entered the wrong email?{' '}
-              <a href="/register" className="text-link">
+              <a href="/register" className="text-blue-600 hover:text-blue-700 font-medium">
                 Register with a different email
               </a>
             </p>

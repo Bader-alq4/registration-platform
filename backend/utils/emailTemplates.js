@@ -131,7 +131,6 @@ const getResultEmail = (firstName, result) => {
       <div style="font-family: Arial, sans-serif; font-size: 16px; color: #333; line-height: 1.6; padding: 20px;">
         <p>Hi ${firstName},</p>
         <p>${message}</p>
-        <p style="margin-top: 30px;">– The Club Team</p>
       </div>
     `
   };

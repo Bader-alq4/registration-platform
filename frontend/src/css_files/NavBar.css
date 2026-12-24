@@ -13,6 +13,13 @@
   padding-right: 6.5rem;
 }
 
+.logo a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
 /* Desktop nav-links */
 .nav-links {
   list-style: none;
