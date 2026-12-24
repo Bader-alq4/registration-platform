@@ -1,0 +1,367 @@
+/* src/css_files/NavBar.css */
+
+/* Base navbar */
+.nav-bar {
+  background: #000;
+  border-bottom: 1px solid #e5e7eb;
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  padding-right: 6.5rem;
+}
+
+/* Desktop nav-links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  gap: 2rem;
+}
+.nav-links li {
+  margin-left: 0;
+}
+
+.nav-link {
+  text-decoration: none;
+  text-transform: capitalize;
+  font-weight: 100;
+  color: #fff !important;
+  letter-spacing: 0.05em;
+}
+
+.dropdown-menu li a {
+  text-transform: capitalize;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  background: none;
+  color: #fff;
+  outline: none;
+}
+
+/* Dropdown arrow */
+.nav-item.dropdown > .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+}
+
+/* Arrow icon (down) */
+.nav-item.dropdown > .nav-link::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg); /* down arrow */
+  margin-top: -2px;
+  transition: transform 0.2s ease;
+}
+
+/* Rotate arrow on hover (up) */
+.nav-item.dropdown:hover > .nav-link::after {
+  transform: rotate(-135deg); /* up arrow */
+}
+
+/* Dropdown menus */
+.nav-item.dropdown {
+  position: relative;
+}
+
+/* Invisible bridge to maintain hover when moving cursor down */
+.nav-item.dropdown::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 0.75rem;
+  background: transparent;
+  z-index: 1999;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid #1a1a1a;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  padding: 0.5rem 0;
+  list-style: none;
+  margin: 0;
+  min-width: 160px;
+  z-index: 2000;
+}
+
+/* Show dropdown when hovering over parent or bridge */
+.nav-item.dropdown:hover .dropdown-menu,
+.nav-item.dropdown:hover::before {
+  display: block;
+}
+
+/* Keep dropdown visible when hovering directly over it */
+.dropdown-menu:hover {
+  display: block;
+}
+.dropdown-menu li {
+  padding: 0;
+  white-space: nowrap;
+  list-style: none;
+  margin: 0;
+}
+.dropdown-menu li:hover,
+.dropdown-menu li:focus {
+  background: none;
+}
+.dropdown-menu li a,
+.dropdown-link {
+  color: #909090 !important;
+  text-decoration: none;
+  display: block;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all 0.15s ease;
+}
+.dropdown-menu li a:hover,
+.dropdown-menu li a:focus {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff !important;
+  outline: none;
+}
+
+/* Hamburger button */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  z-index: 2001;
+}
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px,5px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px,-5px);
+}
+.hamburger:hover,
+.hamburger:focus,
+.hamburger:active {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  filter: none !important;
+}
+
+/* Responsive: ≤768px */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none !important;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .nav-container {
+    padding-right: 1rem;
+  }
+}
+
+/* Mobile Full Screen Menu */
+.mobile-fullscreen-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-menu-header {
+  position: sticky;
+  top: 0;
+  background: #000;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2001;
+}
+
+.mobile-menu-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 100px);
+}
+
+.mobile-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 400px;
+}
+
+.mobile-nav-item {
+  margin: 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.mobile-nav-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #000;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.mobile-nav-button:active {
+  background: #f5f5f5;
+}
+
+.mobile-nav-arrow {
+  font-size: 1.5rem;
+  color: #666;
+}
+
+/* Submenu Screen */
+.mobile-submenu-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  z-index: 2002;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-submenu-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 100px);
+}
+
+.mobile-back-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #666;
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.mobile-back-arrow {
+  font-size: 1.2rem;
+}
+
+.mobile-submenu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 400px;
+}
+
+.mobile-submenu-item {
+  margin: 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.mobile-submenu-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-submenu-link {
+  display: block;
+  padding: 2rem 1rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #000;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.mobile-submenu-link:active {
+  background: #f5f5f5;
+}
+
+@media (min-width: 769px) {
+  .mobile-fullscreen-menu,
+  .mobile-submenu-screen {
+    display: none !important;
+  }
+}
+
+body.no-scroll {
+  overflow: hidden !important;
+  position: fixed;
+  width: 100vw;
+}
+
+.nav-link-disabled {
+  cursor: default;
+  pointer-events: none;
+}
