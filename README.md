@@ -177,5 +177,3 @@ I built the original version of this for a youth basketball club, and this repo 
 - No club name, logo, or branding appears anywhere in the code.
 - Stripe keys in `.env.example` are placeholders. Only Stripe's own published test keys and test card numbers are ever referenced.
 - Nothing here talks to an email provider unless you deliberately set one up.
-
-If you want a longer walkthrough, here's a [short demo video](https://www.loom.com/share/a33a5d323d4c44009416b2ebdadb3789).
